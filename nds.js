@@ -69,9 +69,9 @@ const ndsGames = [
     desc: "Aventura pelas regiões de Johto e Kanto com o lendário guardião dos mares Lugia."
   },
   {
-    title: "Pokémon Black",
+    title: "Pokémon White",
     region: "NDS • UNOVA",
-    rom: "roms-nds/white.zip",
+    rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/white.zip",
     color: "linear-gradient(135deg, #232526, #414345)",
     sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/644.png", // Zekrom
     desc: "Descubra Unova, enfrente a Equipe Plasma e desperte o lendário Zekrom."
@@ -87,7 +87,7 @@ const ndsGames = [
   {
     title: "Pokémon Black 2",
     region: "NDS • UNOVA",
-    rom: "roms-nds/black2.zip",
+    rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/black2.zip",
     color: "linear-gradient(135deg, #141e30, #243b55)",
     sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10022.png", // Black Kyurem
     desc: "Sequência direta 2 anos depois em Unova, com o lendário Black Kyurem na capa."
