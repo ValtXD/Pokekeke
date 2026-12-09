@@ -1,0 +1,377 @@
+:root {
+  --ds-body: #1c2841;
+  --ds-trim: #0f1626;
+  --bezel-black: #121316;
+  --cyan-glow: #00e5ff;
+  --black: #0a0a0c;
+  --yellow: #ffcb05;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Press Start 2P', monospace;
+}
+
+body {
+  background-color: #10131a;
+  background-image:
+    radial-gradient(#232a3b 2px, transparent 2px),
+    radial-gradient(#1a202e 2px, #10131a 2px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  color: #ffffff;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.ds-shell {
+  width: 100%;
+  max-width: 1060px;
+  background-color: var(--ds-body);
+  border: 6px solid var(--black);
+  box-shadow: 10px 10px 0px var(--black);
+  padding: 24px;
+}
+
+/* Cabeçalho Estilo Dobradiça DS */
+.ds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 6px solid var(--ds-trim);
+  margin-bottom: 24px;
+}
+
+.ds-indicators {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--ds-trim);
+  border: 4px solid var(--black);
+  padding: 12px 16px;
+}
+
+.mic-holes {
+  display: flex;
+  gap: 6px;
+}
+
+.mic-holes span {
+  width: 6px;
+  height: 16px;
+  background-color: #050505;
+  border: 2px solid #3a4b6e;
+}
+
+.power-leds {
+  display: flex;
+  gap: 10px;
+}
+
+.led {
+  width: 14px;
+  height: 22px;
+  border: 3px solid var(--black);
+}
+
+.power-green {
+  background-color: #2ed573;
+  box-shadow: 0 0 8px #2ed573;
+}
+
+.wifi-orange {
+  background-color: #ff9f43;
+}
+
+.title-box {
+  text-align: right;
+}
+
+.title-box h1 {
+  font-size: 1.45rem;
+  color: #ffffff;
+  text-shadow: 3px 3px 0px #0077b6, 5px 5px 0px var(--black);
+}
+
+.ds-logo {
+  background-color: #e6ecf5;
+  color: var(--black);
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  border: 3px solid var(--black);
+  text-shadow: none;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.58rem;
+  color: var(--cyan-glow);
+}
+
+/* Controles de Música */
+.bgm-controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-mini {
+  padding: 6px 10px;
+  font-size: 0.55rem;
+  background-color: #2ed573;
+  color: var(--black);
+}
+
+.btn-mini.muted {
+  background-color: #ff4757;
+  color: #ffffff;
+}
+
+#bgm-volume {
+  width: 85px;
+  accent-color: var(--cyan-glow);
+  cursor: pointer;
+}
+
+/* Tela Dupla do Emulador DS */
+.ds-screen-bezel {
+  background-color: var(--bezel-black);
+  border: 6px solid var(--black);
+  padding: 16px;
+  margin-bottom: 28px;
+  color: #ffffff;
+}
+
+.hidden {
+  display: none;
+}
+
+.bezel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.72rem;
+  color: var(--cyan-glow);
+}
+
+.screen-box {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 4 / 6;
+  max-height: 680px;
+  background-color: #000000;
+  border: 4px solid #333947;
+  margin: 0 auto;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+}
+
+.bezel-bottom {
+  margin-top: 12px;
+  font-size: 0.55rem;
+  text-align: center;
+  color: #a4b0be;
+  line-height: 1.6;
+}
+
+/* Botões Pixelados */
+.pixel-btn {
+  border: 4px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  padding: 10px 14px;
+  font-size: 0.65rem;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  transition: transform 0.05s;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--black);
+}
+
+.btn-cyan {
+  background-color: var(--cyan-glow);
+  color: var(--black);
+}
+
+.btn-red {
+  background-color: #ff4757;
+  color: #ffffff;
+}
+
+.btn-play {
+  width: 100%;
+  background-color: var(--yellow);
+  color: var(--black);
+}
+
+/* Grade de Cartuchos DS */
+.ds-slot-bay {
+  background-color: var(--ds-trim);
+  border: 6px solid var(--black);
+  padding: 20px;
+}
+
+.bay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.bay-header h2 {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.ds-card {
+  background-color: #2b3344;
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0px var(--black);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.1s;
+}
+
+.ds-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan-glow);
+}
+
+.ds-sticker {
+  height: 135px;
+  border: 4px solid var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+}
+
+.ds-sticker-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  color: var(--black);
+  font-size: 0.48rem;
+  padding: 4px 6px;
+  border-bottom: 3px solid var(--black);
+  display: flex;
+  justify-content: space-between;
+}
+
+/*.ds-sticker img {
+  width: 82px;
+  height: 82px;
+  margin-top: 14px;
+  image-rendering: pixelated;
+}*/
+
+.ds-sticker img {
+  width: auto;
+  height: auto;
+  max-width: 85%;
+  max-height: 82px;
+  object-fit: contain;
+  margin-top: 14px;
+  image-rendering: pixelated;
+}
+
+.game-title {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.game-info {
+  font-size: 0.55rem;
+  color: #b8c2d6;
+  line-height: 1.45;
+}
+
+/* Rodapé de Créditos */
+.ds-footer {
+  margin-top: 24px;
+  background-color: var(--black);
+  border: 4px solid #000000;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.62rem;
+  color: #dedede;
+}
+
+.ds-footer strong {
+  color: var(--cyan-glow);
+}
+
+.dev-badge {
+  background-color: #0077b6;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  padding: 6px 10px;
+  font-size: 0.55rem;
+}
+
+@media (max-width: 600px) {
+  .ds-shell { padding: 14px; }
+  .title-box h1 { font-size: 1.05rem; }
+  .bezel-top { flex-direction: column; align-items: flex-start; }
+}
+
+/* Separação e detalhes do Slot-2 (Jogos Variados) */
+.variety-bay {
+  margin-top: 28px;
+  border-color: var(--black);
+}
+
+.variety-bay .bay-header h2 {
+  color: var(--yellow);
+}
+
+.slot-tag {
+  background-color: #2b3344;
+  color: var(--cyan-glow);
+  border: 3px solid var(--black);
+  padding: 6px 10px;
+  font-size: 0.55rem;
+}
+
+.ds-sticker-icon {
+  font-size: 2.6rem;
+  margin-top: 16px;
+  filter: drop-shadow(3px 3px 0px var(--black));
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéDex GBA - Jogue Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script src="seguranca.js"></script>
+  <div class="pokedex-shell">
+    <!-- Topo da Pokédex -->
+    <header class="pokedex-header">
+      <div class="leds">
+        <span class="led big-blue"></span>
+        <span class="led small-red"></span>
+        <span class="led small-yellow"></span>
+        <span class="led small-green"></span>
+      </div>
+      <div class="title-box">
+        <h1>POKE-GBA</h1>
+        <span class="subtitle">SYSTEM VER 3.0 • EM DESENVOLVIMENTO</span>
+
+        <!-- Controle de Música de Fundo -->
+        <div class="bgm-controls">
+          <button id="bgm-toggle-btn" class="pixel-btn btn-mini">🔊 MÚSICA: ON</button>
+          <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.3" title="Volume">
+        </div>
+        <audio id="bgm-audio" src="musica.mp3" loop></audio>
+      </div>
+    </header>
+
+    <!-- Tela do Emulador (aparece ao clicar em Jogar) -->
+    <section id="emulator-screen" class="emulator-bezel hidden">
+      <div class="bezel-top">
+        <span id="active-game-name">CARREGANDO CARTUCHO...</span>
+        <button id="eject-btn" class="pixel-btn btn-red">EJETAR [X]</button>
+      </div>
+      <div class="screen-box">
+        <div id="game"></div>
+      </div>
+      <div class="bezel-bottom">
+        <span>SETAS: Mover | Z: Botão A | X: Botão B | ENTER: Start | SHIFT: Select</span>
+      </div>
+    </section>
+
+    <!-- Catálogo de Jogos -->
+    <main class="cartridge-bay">
+      <div class="bay-header">
+        <h2>ESCOLHA O CARTUCHO</h2>
+        <label class="pixel-btn btn-yellow">
+          + ABRIR ROM DO PC
+          <input type="file" id="local-rom-input" accept=".gba,.zip" hidden>
+        </label>
+      </div>
+
+      <div id="games-grid" class="games-grid">
+        <!-- Preenchido automaticamente pelo script.js -->
+      </div>
+    </main>
+
+    <!-- Rodapé de Créditos / Status -->
+    <footer class="pokedex-footer">
+      <span class="dev-badge">WIP • EM DESENVOLVIMENTO</span>
+      <p>Feito como hobby por <strong>Francisco Chicolas</strong></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="navegacao-ds.js"></script>
+</body>
+</html>
