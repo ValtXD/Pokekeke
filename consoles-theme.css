@@ -127,3 +127,27 @@ body.theme-franquias .ds-slot-bay {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 #000000;
 }
+
+/* Ajusta a proporção da tela quando o jogo não é Nintendo DS */
+.ds-screen-bezel.single-screen .screen-box {
+  width: 100% !important;
+  max-width: 740px !important;
+  height: 460px !important;
+  aspect-ratio: 3 / 2 !important;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 650px) {
+  .ds-screen-bezel.single-screen .screen-box {
+    height: 280px !important;
+  }
+}
+
+/* Ajuste para exibição das capas no banner */
+.pk-card-banner img {
+  max-width: 90%;
+  max-height: 92px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+  image-rendering: auto;
+}

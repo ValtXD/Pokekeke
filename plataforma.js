@@ -125,6 +125,7 @@ function startConsoleGame({ title, rom, core, controls }) {
   if (controlsHint && controls) controlsHint.textContent = controls;
 
   screenSection.classList.remove("hidden");
+  screenSection.classList.toggle("single-screen", core !== "nds");
   screenSection.scrollIntoView({ behavior: "smooth" });
   gameBox.innerHTML = "";
 

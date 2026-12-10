@@ -1,9 +1,14 @@
-(function () {
-  const routes = [
+const routes = [
     { label: "POKÉMON GBA", file: "index.html" },
     { label: "POKÉMON NDS", file: "nds.html" },
     { label: "PLATAFORMA", file: "plataforma.html" },
-    { label: "FRANQUIAS", file: "franquias.html" }
+    {
+      label: "FRANQUIAS ▼",
+      dropdown: [
+        { label: "FINAL FANTASY", file: "franquias.html" },
+        { label: "METAL SLUG", file: "metal-slug.html" }
+      ]
+    }
   ];
 
   const currentPath = window.location.pathname.split("/").pop() || "index.html";
@@ -14,6 +19,27 @@
 
   const tabsHtml = routes
     .map((r) => {
+      if (r.dropdown) {
+        const isAnySubActive = r.dropdown.some((sub) => sub.file === currentPath);
+        const subItemsHtml = r.dropdown
+          .map((sub) => {
+            const isSubCurrent = sub.file === currentPath ? "current" : "";
+            return `<a href="${sub.file}" class="pk-dropdown-item ${isSubCurrent}" data-target="${sub.file}">${sub.label}</a>`;
+          })
+          .join("");
+
+        return `
+          <div class="pk-dropdown">
+            <button type="button" class="pk-tab ${isAnySubActive ? "active" : ""}" id="pk-franchises-btn">
+              ${r.label}
+            </button>
+            <div class="pk-dropdown-menu">
+              ${subItemsHtml}
+            </div>
+          </div>
+        `;
+      }
+
       const isActive = currentPath === r.file ? "active" : "";
       return `<a href="${r.file}" class="pk-tab ${isActive}" data-target="${r.file}">${r.label}</a>`;
     })
@@ -38,6 +64,17 @@
   `;
 
   document.body.insertBefore(header, document.body.firstChild);
+
+  // Permite abrir/fechar o dropdown também com clique (útil no celular)
+  const dropdownWrapper = document.querySelector(".pk-dropdown");
+  const franchisesBtn = document.getElementById("pk-franchises-btn");
+  if (dropdownWrapper && franchisesBtn) {
+    franchisesBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdownWrapper.classList.toggle("open");
+    });
+    document.addEventListener("click", () => dropdownWrapper.classList.remove("open"));
+  }
 
   // --- MODAL DE FEEDBACK (FORMSUBMIT) ---
   const modal = document.createElement("div");
@@ -112,10 +149,21 @@
   }
   syncMusicUI();
 
-  document.addEventListener(
+  /*document.addEventListener(
     "click",
     () => {
       if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
+    },
+    { once: true }
+  );*/
+  document.addEventListener(
+    "click",
+    () => {
+      const emuScreen = document.getElementById("emulator-screen");
+      const isPlaying = emuScreen && !emuScreen.classList.contains("hidden");
+      if (!isMuted && !isPlaying && bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+      }
     },
     { once: true }
   );
@@ -257,5 +305,4 @@
       }
     });
     observer.observe(emuTarget, { attributes: true, attributeFilter: ["class"] });
-  }
-})();
+  };
