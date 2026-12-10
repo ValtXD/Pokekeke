@@ -116,18 +116,18 @@ const franchiseSlots = [
         title: "Final Fantasy VIII",
         region: "PS1 • CAPÍTULO VIII",
         core: "psx",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_FF8",
+        rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/ff8.zip",
         color: "linear-gradient(135deg, #3a1c71, #d76d77)",
-        sprite: "capas-franquias/ff8.png",
+        sprite: "img/ff8.jpg",
         desc: "Squall Leonhart e os cadetes da SeeD encaram a feiticeira Edea e a compressão temporal."
       },
       {
         title: "Final Fantasy IX",
         region: "PS1 • CAPÍTULO IX",
         core: "psx",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_FF9",
+        rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/ff9.zip",
         color: "linear-gradient(135deg, #1d4350, #a43931)",
-        sprite: "capas-franquias/ff9.png",
+        sprite: "img/ff9.png",
         desc: "O retorno às raízes medievais da série com Zidane, Vivi e a Princesa Garnet."
       }
     ]

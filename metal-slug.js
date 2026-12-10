@@ -53,46 +53,55 @@ const metalSlugSlots = [
         title: "Metal Slug",
         region: "NEO GEO • CAPÍTULO 1",
         core: "fbneo",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_MS1",
+        rom: "roms-franquias/mslug.zip",
         color: "linear-gradient(135deg, #3e5151, #decba4)",
-        sprite: "capas-metalslug/ms1.png",
+        sprite: "capas-metalslug/m1.jpg",
         desc: "Marco Rossi e Tarma Roving enfrentam o exército rebelde do General Morden."
       },
       {
         title: "Metal Slug 2",
         region: "NEO GEO • CAPÍTULO 2",
         core: "fbneo",
-        rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/m2.zip",
+        rom: "roms-franquias/mslug2.zip",
         color: "linear-gradient(135deg, #b79891, #94716b)",
-        sprite: "capas-metalslug/ms2.png",
+        sprite: "capas-metalslug/m2.jpg",
         desc: "Eri e Fio se juntam ao esquadrão em missões pelo deserto, trem e pirâmides."
       },
       {
         title: "Metal Slug 3",
         region: "NEO GEO • CAPÍTULO 3",
         core: "fbneo",
-        rom: "https://huggingface.co/datasets/ChikuVI/pokekeke-roms/resolve/main/m3.zip",
+        rom: "roms-franquias/mslug3.zip",
         color: "linear-gradient(135deg, #134e5e, #71b280)",
-        sprite: "capas-metalslug/ms3.png",
+        sprite: "capas-metalslug/m3.jpg",
         desc: "Rotas alternativas, novos veículos e uma invasão alienígena épica."
       },
       {
         title: "Metal Slug 4",
         region: "NEO GEO • CAPÍTULO 4",
         core: "fbneo",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_MS4",
+        rom: "roms-franquias/mslug4.zip",
         color: "linear-gradient(135deg, #2c3e50, #4ca1af)",
-        sprite: "capas-metalslug/ms4.png",
+        sprite: "capas-metalslug/m4.png",
         desc: "Combata o sindicato cibernético Amadeus com Trevor e Nadia no time."
       },
       {
         title: "Metal Slug 5",
         region: "NEO GEO • CAPÍTULO 5",
         core: "fbneo",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_MS5",
+        rom: "roms-franquias/mslug5.zip",
         color: "linear-gradient(135deg, #4b1248, #f0c27b)",
-        sprite: "capas-metalslug/ms5.png",
+        sprite: "capas-metalslug/m5.jpg",
         desc: "Recupere o disco secreto da organização Ptolemaic com o novo movimento de deslize."
+      },
+      {
+        title: "Metal Slug 6",
+        region: "NEO GEO • CAPÍTULO 6",
+        core: "fbneo",
+        rom: "roms-franquias/mslug6.zip",
+        color: "linear-gradient(135deg, #b0399a, #f0c27b)",
+        sprite: "capas-metalslug/m6.png",
+        desc: "Organização Ptolemaic."
       }
     ]
   },
@@ -115,9 +124,9 @@ const metalSlugSlots = [
         title: "Metal Slug 7",
         region: "NDS • CAPÍTULO 7",
         core: "nds",
-        rom: "COLE_AQUI_O_LINK_DO_HUGGINGFACE_MS7",
+        rom: "roms-franquias/mslug7.nds",
         color: "linear-gradient(135deg, #005c97, #363795)",
-        sprite: "capas-metalslug/ms7.png",
+        sprite: "capas-metalslug/m7.jpg",
         desc: "Aventura exclusiva de Nintendo DS com 7 fases inéditas e radar na tela inferior."
       },
       {
@@ -194,11 +203,30 @@ const metalSlugSlots = [
       gameBox.innerHTML = '<div id="game"></div>';
 
       window.EJS_player = "#game";
+      window.EJS_core = activeCore;  
+      window.EJS_biosUrl = activeCore === "fbneo" ? "roms-franquias/neogeo.zip" : "";
+      window.EJS_gameName = game.title;
+      window.EJS_gameUrl = game.rom;
+      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+      window.EJS_startOnLoaded = true;
+      window.EJS_defaultOptions
+      /**/ 
+      window.EJS_player = "#game";
       window.EJS_core = activeCore;
       window.EJS_gameName = game.title;
       window.EJS_gameUrl = game.rom;
       window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
       window.EJS_startOnLoaded = true;
+
+      // Overclock do Neo Geo (elimina o lag de muitos tiros no Metal Slug 2 e 3)
+      if (activeCore === "fbneo") {
+        window.EJS_defaultOptions = {
+          "fbneo-cpu-speed-adjust": "150%",
+          "fbneo-frameskip": "0"
+        };
+      } else {
+        window.EJS_defaultOptions = {};
+      }
 
       const oldScript = document.getElementById("ejs-loader");
       if (oldScript) oldScript.remove();
