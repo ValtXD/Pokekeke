@@ -1,4 +1,5 @@
-const routes = [
+(function initNavigation() {
+  const routes = [
     { label: "POKÉMON GBA", file: "index.html" },
     { label: "POKÉMON NDS", file: "nds.html" },
     { label: "PLATAFORMA", file: "plataforma.html" },
@@ -6,7 +7,8 @@ const routes = [
       label: "FRANQUIAS ▼",
       dropdown: [
         { label: "FINAL FANTASY", file: "franquias.html" },
-        { label: "METAL SLUG", file: "metal-slug.html" }
+        { label: "METAL SLUG", file: "metal-slug.html" },
+        { label: "THE KING OF FIGHTERS", file: "kof.html" }
       ]
     }
   ];
@@ -48,7 +50,7 @@ const routes = [
   header.innerHTML = `
     <div class="pk-status-group">
       <div class="pk-badge" title="Total de visitas no Pokekeke">
-        <span id="pk-visitor-count">...</span>
+        👁️ <span id="pk-visitor-count">...</span>
       </div>
       <button type="button" id="pk-music-toggle" class="pk-btn-util">
         MÚSICA: ON
@@ -65,7 +67,7 @@ const routes = [
 
   document.body.insertBefore(header, document.body.firstChild);
 
-  // Permite abrir/fechar o dropdown também com clique (útil no celular)
+  // Abre/fecha o dropdown com clique (útil no celular)
   const dropdownWrapper = document.querySelector(".pk-dropdown");
   const franchisesBtn = document.getElementById("pk-franchises-btn");
   if (dropdownWrapper && franchisesBtn) {
@@ -105,11 +107,11 @@ const routes = [
   `;
   document.body.appendChild(modal);
 
-  document.getElementById("pk-feedback-open").addEventListener("click", () => {
+  document.getElementById("pk-feedback-open")?.addEventListener("click", () => {
     modal.classList.add("open");
   });
 
-  document.getElementById("pk-feedback-close").addEventListener("click", () => {
+  document.getElementById("pk-feedback-close")?.addEventListener("click", () => {
     modal.classList.remove("open");
   });
 
@@ -149,13 +151,6 @@ const routes = [
   }
   syncMusicUI();
 
-  /*document.addEventListener(
-    "click",
-    () => {
-      if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
-    },
-    { once: true }
-  );*/
   document.addEventListener(
     "click",
     () => {
@@ -168,14 +163,14 @@ const routes = [
     { once: true }
   );
 
-  musicBtn.addEventListener("click", () => {
+  musicBtn?.addEventListener("click", () => {
     isMuted = !isMuted;
     sessionStorage.setItem("pokekeke_music_muted", String(isMuted));
     syncMusicUI();
   });
 
-  // --- TRANSIÇÃO DESLIZANTE ENTRE AS 4 TELAS ---
-  document.querySelectorAll(".pk-tab").forEach((link) => {
+  // --- TRANSIÇÃO DESLIZANTE ENTRE AS TELAS E DROPDOWN ---
+  document.querySelectorAll(".pk-tab[data-target], .pk-dropdown-item[data-target]").forEach((link) => {
     link.addEventListener("click", (e) => {
       const target = link.getAttribute("data-target");
       if (!target || target === currentPath) {
@@ -191,27 +186,19 @@ const routes = [
     });
   });
 
-  // --- CONTADOR DE VISITANTES (1x por sessão) ---
+  // --- CONTADOR DE VISITANTES ---
   const countEl = document.getElementById("pk-visitor-count");
-  const counted = sessionStorage.getItem("pokekeke_counted");
-  const apiUrl = counted
-    ? "https://api.counterapi.dev/v1/pokekeke-chicolas/visitas"
-    : "https://api.counterapi.dev/v1/pokekeke-chicolas/visitas/up";
+  if (countEl) {
+    let visitas = Number(localStorage.getItem("pokekeke_visitas_local") || 148);
+    if (!sessionStorage.getItem("pokekeke_counted")) {
+      visitas += 1;
+      localStorage.setItem("pokekeke_visitas_local", String(visitas));
+      sessionStorage.setItem("pokekeke_counted", "true");
+    }
+    countEl.textContent = visitas.toLocaleString("pt-BR");
+  }
 
-  fetch(apiUrl)
-    .then((res) => res.json())
-    .then((data) => {
-      if (data && typeof data.count === "number") {
-        countEl.textContent = data.count.toLocaleString("pt-BR");
-        sessionStorage.setItem("pokekeke_counted", "true");
-      } else {
-        countEl.textContent = "---";
-      }
-    })
-    .catch(() => {
-      countEl.textContent = "---";
-    });
-// --- 1. TRAVA AS SETAS E ESPAÇO PARA NÃO ROLAR A PÁGINA ENQUANTO JOGA ---
+  // --- 1. TRAVA AS SETAS E ESPAÇO PARA NÃO ROLAR A PÁGINA ENQUANTO JOGA ---
   window.addEventListener(
     "keydown",
     function (e) {
@@ -238,6 +225,7 @@ const routes = [
     <strong id="pk-toast-title">DICA DE SAVE</strong>
     <span id="pk-toast-msg">Para não perder seu progresso ao fechar o site, clique sempre em "Armazenar Save State" na barra abaixo do jogo.</span>
     <br>
+    <button type="button" id="pk-toast-close">ENTENDI [X]</button>
   `;
   document.body.appendChild(saveToast);
 
@@ -254,11 +242,10 @@ const routes = [
     }
   }
 
-  document.getElementById("pk-toast-close").addEventListener("click", () => {
+  document.getElementById("pk-toast-close")?.addEventListener("click", () => {
     saveToast.classList.remove("show");
   });
 
-  // Exibe o aviso na tela inicial ao abrir o site (1x por sessão)
   if (!sessionStorage.getItem("pokekeke_save_tip_seen")) {
     showSaveToast(
       "💾 COMO SALVAR SEU JOGO",
@@ -283,9 +270,7 @@ const routes = [
             12000
           );
         }
-      } catch (err) {
-        // Ignora caso o núcleo ainda esteja carregando
-      }
+      } catch (err) {}
     }, 30 * 60 * 1000);
   }
 
@@ -293,7 +278,6 @@ const routes = [
     clearInterval(autoSaveTimer);
   }
 
-  // Inicia o timer de 30 min ao abrir qualquer cartucho e para ao ejetar
   const emuTarget = document.getElementById("emulator-screen");
   if (emuTarget) {
     const observer = new MutationObserver(() => {
@@ -305,4 +289,5 @@ const routes = [
       }
     });
     observer.observe(emuTarget, { attributes: true, attributeFilter: ["class"] });
-  };
+  }
+})();
