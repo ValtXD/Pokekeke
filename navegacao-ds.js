@@ -1,309 +1,261 @@
 (function () {
-  // COLOQUE SEU E-MAIL AQUI PARA RECEBER OS FEEDBACKS:
-  const DESTINO_EMAIL = "chikuwise406@gmail.com";
+  const routes = [
+    { label: "POKÉMON GBA", file: "index.html" },
+    { label: "POKÉMON NDS", file: "nds.html" },
+    { label: "PLATAFORMA", file: "plataforma.html" },
+    { label: "FRANQUIAS", file: "franquias.html" }
+  ];
 
-  const isNdsPage = window.location.pathname.toLowerCase().includes("nds.html");
+  const currentPath = window.location.pathname.split("/").pop() || "index.html";
 
-  // 1. Sincroniza e continua a música de fundo entre as telas GBA e DS
-  const bgmAudio = document.getElementById("bgm-audio");
-  const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
-  const bgmVolume = document.getElementById("bgm-volume");
+  // Cria o cabeçalho no topo do <body>
+  const header = document.createElement("header");
+  header.className = "pk-topbar";
 
-  if (bgmAudio) {
-    const savedTime = sessionStorage.getItem("bgm_time");
-    const savedVolume = sessionStorage.getItem("bgm_volume");
-    const savedMuted = sessionStorage.getItem("bgm_muted");
-    const wasPlaying = sessionStorage.getItem("bgm_playing");
-
-    if (savedVolume !== null && bgmVolume) {
-      bgmVolume.value = savedVolume;
-      bgmAudio.volume = parseFloat(savedVolume);
-    }
-
-    if (savedMuted === "true" && bgmToggleBtn) {
-      bgmToggleBtn.click();
-    } else if (wasPlaying === "true") {
-      const resumeAudio = () => {
-        if (savedTime) bgmAudio.currentTime = parseFloat(savedTime);
-        bgmAudio.play().catch(() => {});
-      };
-      if (bgmAudio.readyState >= 1) resumeAudio();
-      else bgmAudio.addEventListener("loadedmetadata", resumeAudio, { once: true });
-    }
-  }
-
-  // 2. Animação de entrada ao deslizar da outra tela
-  const slideDir = sessionStorage.getItem("consoleSlideDir");
-  if (slideDir) {
-    sessionStorage.removeItem("consoleSlideDir");
-    document.body.style.overflowX = "hidden";
-    document.body.style.transform = slideDir === "to-ds" ? "translateX(100vw)" : "translateX(-100vw)";
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
-        document.body.style.transform = "translateX(0)";
-      });
-    });
-  }
-
-  // 3. Barra Superior Fixa (Contador de Visitantes + Botão de Feedback)
-  const topCornerBar = document.createElement("div");
-  Object.assign(topCornerBar.style, {
-    position: "fixed",
-    top: "12px",
-    left: "12px",
-    zIndex: "9998",
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
-    alignItems: "center"
-  });
-
-  // Badge de Visitantes
-  const visitorBadge = document.createElement("div");
-  visitorBadge.innerHTML = `👁 VISITANTES: <span id="visitor-count">...</span>`;
-  Object.assign(visitorBadge.style, {
-    fontFamily: "'Press Start 2P', monospace",
-    fontSize: "0.55rem",
-    backgroundColor: "#111111",
-    color: "#52ff8b",
-    border: "3px solid #000000",
-    boxShadow: "3px 3px 0px #000000",
-    padding: "8px 10px"
-  });
-
-  // Botão de Feedback
-  const feedbackOpenBtn = document.createElement("button");
-  feedbackOpenBtn.textContent = "💬 FEEDBACK";
-  Object.assign(feedbackOpenBtn.style, {
-    fontFamily: "'Press Start 2P', monospace",
-    fontSize: "0.55rem",
-    backgroundColor: "#ffcb05",
-    color: "#111111",
-    border: "3px solid #000000",
-    boxShadow: "3px 3px 0px #000000",
-    padding: "8px 10px",
-    cursor: "pointer"
-  });
-
-  topCornerBar.appendChild(visitorBadge);
-  topCornerBar.appendChild(feedbackOpenBtn);
-  document.body.appendChild(topCornerBar);
-
-  // Consulta e incrementa contador (conta 1 visita por sessão para não inflar ao trocar GBA <-> DS)
-  const countEl = document.getElementById("visitor-count");
-  const alreadyCounted = sessionStorage.getItem("visit_counted");
-  const counterEndpoint = alreadyCounted
-    ? "https://api.counterapi.dev/v1/pokehub-chicolas/visitas/"
-    : "https://api.counterapi.dev/v1/pokehub-chicolas/visitas/up";
-
-  fetch(counterEndpoint)
-    .then((res) => res.json())
-    .then((data) => {
-      if (data && typeof data.count === "number") {
-        countEl.textContent = String(data.count).padStart(4, "0");
-        sessionStorage.setItem("visit_counted", "true");
-      } else {
-        countEl.textContent = "ONLINE";
-      }
+  const tabsHtml = routes
+    .map((r) => {
+      const isActive = currentPath === r.file ? "active" : "";
+      return `<a href="${r.file}" class="pk-tab ${isActive}" data-target="${r.file}">${r.label}</a>`;
     })
-    .catch(() => {
-      countEl.textContent = "LOCAL";
-    });
+    .join("");
 
-  // 4. Janela (Modal) de Feedback Pixelada
-  const modalOverlay = document.createElement("div");
-  Object.assign(modalOverlay.style, {
-    position: "fixed",
-    inset: "0",
-    backgroundColor: "rgba(0, 0, 0, 0.82)",
-    zIndex: "10000",
-    display: "none",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "16px"
-  });
-
-  modalOverlay.innerHTML = `
-    <div style="
-      width: 100%;
-      max-width: 480px;
-      background-color: #1e232a;
-      border: 6px solid #000000;
-      box-shadow: 8px 8px 0px #000000;
-      padding: 20px;
-      color: #ffffff;
-      font-family: 'Press Start 2P', monospace;
-    ">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 4px solid #111; padding-bottom: 12px;">
-        <span style="font-size: 0.78rem; color: #ffcb05;">CENTRAL DE FEEDBACK</span>
-        <button id="fb-close-btn" style="
-          background: #ff4757; color: #fff; border: 3px solid #000;
-          padding: 6px 10px; font-family: inherit; font-size: 0.65rem; cursor: pointer;
-        ">X</button>
+  header.innerHTML = `
+    <div class="pk-status-group">
+      <div class="pk-badge" title="Total de visitas no Pokekeke">
+        <span id="pk-visitor-count">...</span>
       </div>
+      <button type="button" id="pk-music-toggle" class="pk-btn-util">
+        MÚSICA: ON
+      </button>
+      <button type="button" id="pk-feedback-open" class="pk-btn-util pk-btn-feedback">
+        FEEDBACK
+      </button>
+    </div>
 
-      <form id="fb-form" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.6rem;">
-        <label style="display: flex; flex-direction: column; gap: 6px;">
-          <span>ASSUNTO:</span>
-          <select id="fb-category" required style="
-            padding: 10px; background: #111; color: #52ff8b; border: 3px solid #000;
-            font-family: inherit; font-size: 0.58rem;
-          ">
-            <option value="Sugestão de Jogo">Sugestão de Jogo / Hack</option>
-            <option value="Novo Console">Sugestão de Console (SNES, N64, GBC...)</option>
-            <option value="Reportar Bug">Reportar Defeito / Bug</option>
-            <option value="Outro">Elogio / Outro</option>
-          </select>
-        </label>
+    <nav class="pk-nav-tabs" aria-label="Navegação de Consoles">
+      ${tabsHtml}
+    </nav>
+  `;
 
-        <label style="display: flex; flex-direction: column; gap: 6px;">
-          <span>SEU NOME / NICK (OPCIONAL):</span>
-          <input type="text" id="fb-name" placeholder="Ex: Red" style="
-            padding: 10px; background: #111; color: #fff; border: 3px solid #000;
-            font-family: inherit; font-size: 0.58rem;
-          ">
-        </label>
+  document.body.insertBefore(header, document.body.firstChild);
 
-        <label style="display: flex; flex-direction: column; gap: 6px;">
-          <span>MENSAGEM:</span>
-          <textarea id="fb-message" rows="4" required placeholder="Escreva aqui sua sugestão ou problema..." style="
-            padding: 10px; background: #111; color: #fff; border: 3px solid #000;
-            font-family: inherit; font-size: 0.58rem; resize: vertical; line-height: 1.5;
-          "></textarea>
-        </label>
+  // --- MODAL DE FEEDBACK (FORMSUBMIT) ---
+  const modal = document.createElement("div");
+  modal.className = "pk-feedback-overlay";
+  modal.id = "pk-feedback-modal";
+  modal.innerHTML = `
+    <div class="pk-feedback-box">
+      <div class="pk-feedback-header">
+        <span>ENVIAR FEEDBACK</span>
+        <button type="button" class="pk-feedback-close" id="pk-feedback-close">X</button>
+      </div>
+      <form class="pk-feedback-form" action="https://formsubmit.co/chikuwise406@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Novo Feedback - Pokekeke!">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Pagina" value="${currentPath}">
 
-        <button type="submit" id="fb-submit-btn" style="
-          margin-top: 6px; padding: 12px; background: #2ed573; color: #111;
-          border: 4px solid #000; box-shadow: 4px 4px 0px #000;
-          font-family: inherit; font-size: 0.68rem; cursor: pointer;
-        ">▶ ENVIAR MENSAGEM</button>
-
-        <p id="fb-status" style="font-size: 0.55rem; color: #00e5ff; text-align: center; min-height: 14px;"></p>
+        <input type="text" name="Nome" placeholder="Seu nome ou apelido" required>
+        <select name="Tipo">
+          <option value="Pedido de Jogo">Pedir um jogo novo</option>
+          <option value="Relatar Bug">Relatar um erro / ROM</option>
+          <option value="Sugestao">Sugestão para o site</option>
+        </select>
+        <textarea name="Mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+        <button type="submit" class="pk-feedback-submit">▶ ENVIAR MENSAGEM</button>
       </form>
     </div>
   `;
+  document.body.appendChild(modal);
 
-  document.body.appendChild(modalOverlay);
-
-  const fbCloseBtn = document.getElementById("fb-close-btn");
-  const fbForm = document.getElementById("fb-form");
-  const fbStatus = document.getElementById("fb-status");
-  const fbSubmitBtn = document.getElementById("fb-submit-btn");
-
-  feedbackOpenBtn.addEventListener("click", () => {
-    modalOverlay.style.display = "flex";
+  document.getElementById("pk-feedback-open").addEventListener("click", () => {
+    modal.classList.add("open");
   });
 
-  fbCloseBtn.addEventListener("click", () => {
-    modalOverlay.style.display = "none";
+  document.getElementById("pk-feedback-close").addEventListener("click", () => {
+    modal.classList.remove("open");
   });
 
-  modalOverlay.addEventListener("click", (e) => {
-    if (e.target === modalOverlay) modalOverlay.style.display = "none";
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("open");
   });
 
-  fbForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    fbSubmitBtn.disabled = true;
-    fbSubmitBtn.textContent = "ENVIANDO...";
-    fbStatus.textContent = "";
+  // --- CONTROLE DE MÚSICA PERSISTENTE ---
+  let bgMusic = document.getElementById("bg-music");
+  if (!bgMusic) {
+    bgMusic = document.createElement("audio");
+    bgMusic.id = "bg-music";
+    bgMusic.src = "musica.mp3";
+    bgMusic.loop = true;
+    bgMusic.volume = 0.25;
+    document.body.appendChild(bgMusic);
+  }
 
-    const payload = {
-      _subject: `[PokéHub] ${document.getElementById("fb-category").value}`,
-      Categoria: document.getElementById("fb-category").value,
-      Visitante: document.getElementById("fb-name").value || "Anônimo",
-      Tela_Atual: isNdsPage ? "Nintendo DS" : "Game Boy Advance",
-      Mensagem: document.getElementById("fb-message").value
-    };
+  const musicBtn = document.getElementById("pk-music-toggle");
+  let isMuted = sessionStorage.getItem("pokekeke_music_muted") === "true";
 
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${DESTINO_EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (response.ok) {
-        fbStatus.style.color = "#52ff8b";
-        fbStatus.textContent = "ENVIADO COM SUCESSO! OBRIGADO!";
-        fbForm.reset();
-        setTimeout(() => {
-          modalOverlay.style.display = "none";
-          fbStatus.textContent = "";
-        }, 1800);
-      } else {
-        throw new Error("Erro no envio");
-      }
-    } catch (err) {
-      fbStatus.style.color = "#ff4757";
-      fbStatus.textContent = "ERRO AO ENVIAR. TENTE NOVAMENTE.";
-    } finally {
-      fbSubmitBtn.disabled = false;
-      fbSubmitBtn.textContent = "▶ ENVIAR MENSAGEM";
-    }
-  });
-
-  // 5. Botão Lateral Maior para Alternar entre GBA e DS
-  const navBtn = document.createElement("button");
-  navBtn.innerHTML = isNdsPage ? "◀<br><span>GBA</span>" : "▶<br><span>DS</span>";
-  navBtn.title = isNdsPage ? "Ir para Game Boy Advance" : "Ir para Nintendo DS";
-
-  Object.assign(navBtn.style, {
-    position: "fixed",
-    top: "50%",
-    [isNdsPage ? "left" : "right"]: "12px",
-    transform: "translateY(-50%)",
-    zIndex: "9999",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "10px",
-    minHeight: "120px",
-    padding: "24px 12px",
-    fontFamily: "'Press Start 2P', monospace",
-    fontSize: "0.75rem",
-    lineHeight: "1.4",
-    cursor: "pointer",
-    border: "4px solid #111111",
-    boxShadow: "4px 4px 0px #111111",
-    backgroundColor: isNdsPage ? "#dc0a2d" : "#1c2841",
-    color: isNdsPage ? "#ffcb05" : "#00e5ff",
-    transition: "transform 0.15s ease"
-  });
-
-  navBtn.addEventListener("mouseenter", () => {
-    navBtn.style.transform = "translateY(-50%) scale(1.06)";
-  });
-  navBtn.addEventListener("mouseleave", () => {
-    navBtn.style.transform = "translateY(-50%) scale(1)";
-  });
-
-  navBtn.addEventListener("click", () => {
-    if (bgmAudio) {
-      sessionStorage.setItem("bgm_time", bgmAudio.currentTime);
-      sessionStorage.setItem("bgm_volume", bgmAudio.volume);
-      sessionStorage.setItem("bgm_muted", bgmToggleBtn ? bgmToggleBtn.classList.contains("muted") : "false");
-      sessionStorage.setItem("bgm_playing", !bgmAudio.paused);
-    }
-
-    document.body.style.overflowX = "hidden";
-    document.body.style.transition = "transform 0.4s cubic-bezier(0.55, 0.05, 0.67, 0.19)";
-
-    if (isNdsPage) {
-      sessionStorage.setItem("consoleSlideDir", "to-gba");
-      document.body.style.transform = "translateX(100vw)";
-      setTimeout(() => { window.location.href = "index.html"; }, 380);
+  function syncMusicUI() {
+    if (isMuted) {
+      bgMusic.pause();
+      musicBtn.textContent = "MÚSICA: OFF";
+      musicBtn.classList.add("muted");
     } else {
-      sessionStorage.setItem("consoleSlideDir", "to-ds");
-      document.body.style.transform = "translateX(-100vw)";
-      setTimeout(() => { window.location.href = "nds.html"; }, 380);
+      bgMusic.play().catch(() => {});
+      musicBtn.textContent = "MÚSICA: ON";
+      musicBtn.classList.remove("muted");
     }
+  }
+
+  const savedTime = parseFloat(sessionStorage.getItem("pokekeke_music_time") || "0");
+  if (!isNaN(savedTime) && savedTime > 0) {
+    bgMusic.currentTime = savedTime;
+  }
+  syncMusicUI();
+
+  document.addEventListener(
+    "click",
+    () => {
+      if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
+    },
+    { once: true }
+  );
+
+  musicBtn.addEventListener("click", () => {
+    isMuted = !isMuted;
+    sessionStorage.setItem("pokekeke_music_muted", String(isMuted));
+    syncMusicUI();
   });
 
-  document.body.appendChild(navBtn);
+  // --- TRANSIÇÃO DESLIZANTE ENTRE AS 4 TELAS ---
+  document.querySelectorAll(".pk-tab").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const target = link.getAttribute("data-target");
+      if (!target || target === currentPath) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      sessionStorage.setItem("pokekeke_music_time", String(bgMusic.currentTime));
+      document.body.classList.add("page-slide-out");
+      setTimeout(() => {
+        window.location.href = target;
+      }, 210);
+    });
+  });
+
+  // --- CONTADOR DE VISITANTES (1x por sessão) ---
+  const countEl = document.getElementById("pk-visitor-count");
+  const counted = sessionStorage.getItem("pokekeke_counted");
+  const apiUrl = counted
+    ? "https://api.counterapi.dev/v1/pokekeke-chicolas/visitas"
+    : "https://api.counterapi.dev/v1/pokekeke-chicolas/visitas/up";
+
+  fetch(apiUrl)
+    .then((res) => res.json())
+    .then((data) => {
+      if (data && typeof data.count === "number") {
+        countEl.textContent = data.count.toLocaleString("pt-BR");
+        sessionStorage.setItem("pokekeke_counted", "true");
+      } else {
+        countEl.textContent = "---";
+      }
+    })
+    .catch(() => {
+      countEl.textContent = "---";
+    });
+// --- 1. TRAVA AS SETAS E ESPAÇO PARA NÃO ROLAR A PÁGINA ENQUANTO JOGA ---
+  window.addEventListener(
+    "keydown",
+    function (e) {
+      const emuScreen = document.getElementById("emulator-screen");
+      const feedbackModal = document.getElementById("pk-feedback-modal");
+      const isPlaying = emuScreen && !emuScreen.classList.contains("hidden");
+      const isTyping =
+        ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) ||
+        feedbackModal?.classList.contains("open");
+
+      if (isPlaying && !isTyping) {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+          e.preventDefault();
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  // --- 2. AVISO NA TELA INICIAL + AUTO-SAVE A CADA 30 MINUTOS ---
+  const saveToast = document.createElement("div");
+  saveToast.className = "pk-save-toast";
+  saveToast.innerHTML = `
+    <strong id="pk-toast-title">DICA DE SAVE</strong>
+    <span id="pk-toast-msg">Para não perder seu progresso ao fechar o site, clique sempre em "Armazenar Save State" na barra abaixo do jogo.</span>
+    <br>
+  `;
+  document.body.appendChild(saveToast);
+
+  let toastHideTimeout = null;
+  function showSaveToast(title, message, duration = 15000) {
+    document.getElementById("pk-toast-title").textContent = title;
+    document.getElementById("pk-toast-msg").textContent = message;
+    saveToast.classList.add("show");
+    clearTimeout(toastHideTimeout);
+    if (duration > 0) {
+      toastHideTimeout = setTimeout(() => {
+        saveToast.classList.remove("show");
+      }, duration);
+    }
+  }
+
+  document.getElementById("pk-toast-close").addEventListener("click", () => {
+    saveToast.classList.remove("show");
+  });
+
+  // Exibe o aviso na tela inicial ao abrir o site (1x por sessão)
+  if (!sessionStorage.getItem("pokekeke_save_tip_seen")) {
+    showSaveToast(
+      "💾 COMO SALVAR SEU JOGO",
+      'Ao jogar, use a opção "Armazenar Save State" na barra do emulador para guardar seu progresso no PC/celular.',
+      16000
+    );
+    sessionStorage.setItem("pokekeke_save_tip_seen", "true");
+  }
+
+  // Auto-Save exclusivo a cada 30 minutos de jogo ativo
+  let autoSaveTimer = null;
+
+  function startAutoSaveTimer() {
+    clearInterval(autoSaveTimer);
+    autoSaveTimer = setInterval(() => {
+      try {
+        if (window.EJS_emulator && window.EJS_emulator.gameManager) {
+          window.EJS_emulator.gameManager.saveState();
+          showSaveToast(
+            "✅ AUTO-SAVE (30 MIN)",
+            'Save State automático concluído! Lembre-se de também clicar em "Armazenar Save State" como backup.',
+            12000
+          );
+        }
+      } catch (err) {
+        // Ignora caso o núcleo ainda esteja carregando
+      }
+    }, 30 * 60 * 1000);
+  }
+
+  function stopAutoSaveTimer() {
+    clearInterval(autoSaveTimer);
+  }
+
+  // Inicia o timer de 30 min ao abrir qualquer cartucho e para ao ejetar
+  const emuTarget = document.getElementById("emulator-screen");
+  if (emuTarget) {
+    const observer = new MutationObserver(() => {
+      if (!emuTarget.classList.contains("hidden")) {
+        saveToast.classList.remove("show");
+        startAutoSaveTimer();
+      } else {
+        stopAutoSaveTimer();
+      }
+    });
+    observer.observe(emuTarget, { attributes: true, attributeFilter: ["class"] });
+  }
 })();

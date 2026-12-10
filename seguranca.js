@@ -60,7 +60,7 @@
   gateOverlay.innerHTML = `
     <div style="
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background-color: #dc0a2d;
       border: 6px solid #000000;
       box-shadow: 10px 10px 0px #000000;
@@ -72,7 +72,7 @@
           POKEKEKE
         </h2>
         <span style="font-size: 0.52rem; color: #52ff8b; display: block; margin-bottom: 14px;">
-        VERIFICAÇÃO DE SEGURANÇA
+          VERIFICAÇÃO DE SEGURANÇA
         </span>
 
         <img src="${chosen.sprite}" alt="Desafio" style="width: 72px; height: 72px; image-rendering: pixelated; margin-bottom: 10px;">
@@ -103,7 +103,24 @@
             .join("")}
         </div>
 
-        <p id="captcha-msg" style="margin-top: 14px; font-size: 0.55rem; color: #ff4757; min-height: 14px;"></p>
+        <p id="captcha-msg" style="margin-top: 12px; font-size: 0.55rem; color: #ff4757; min-height: 14px;"></p>
+
+        <!-- Aviso sobre Save State -->
+        <div style="
+          background: #1a1f29;
+          border: 3px solid #ffcb05;
+          padding: 12px;
+          margin-top: 10px;
+          font-size: 0.48rem;
+          line-height: 1.65;
+          color: #e2e8f0;
+          text-align: left;
+        ">
+          <strong style="color: #52ff8b; display: block; margin-bottom: 6px; font-size: 0.54rem;">
+          AVISO SOBRE SALVAMENTO:
+          </strong>
+          O emulador salva automaticamente no navegador a cada <span style="color:#ffcb05;">30 min</span>, mas para <strong>garantir seu progresso</strong> ao fechar o site, clique sempre em <strong style="color:#ffcb05;">"Armazenar Save State"</strong> na barra abaixo do jogo!
+        </div>
       </div>
     </div>
   `;

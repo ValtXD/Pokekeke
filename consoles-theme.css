@@ -1,0 +1,129 @@
+/* Tema Plataforma: Carcaça estilo Super Nintendo / N64 */
+body.theme-plataforma .ds-shell {
+  background: linear-gradient(180deg, #b8b5c4 0%, #9995a8 100%);
+  border-color: #2c2838;
+}
+
+body.theme-plataforma .ds-header {
+  background: #888399;
+  border-bottom-color: #2c2838;
+}
+
+body.theme-plataforma .ds-logo {
+  background: #58439c;
+  color: #ffffff;
+}
+
+body.theme-plataforma .ds-slot-bay {
+  border-color: #4a3b7c;
+}
+
+/* Tema Franquias: Carcaça estilo RPG Clássico */
+body.theme-franquias .ds-shell {
+  background: linear-gradient(180deg, #1b2845 0%, #10182b 100%);
+  border-color: #d4af37;
+}
+
+body.theme-franquias .ds-header {
+  background: #141e36;
+  border-bottom-color: #d4af37;
+}
+
+body.theme-franquias .ds-logo {
+  background: #d4af37;
+  color: #10182b;
+}
+
+body.theme-franquias .ds-slot-bay {
+  border-color: #d4af37;
+}
+
+/* --- CARTÃO IDÊNTICO AO DE POKÉMON GBA --- */
+.pk-game-card {
+  background: #232732;
+  border: 4px solid #000000;
+  box-shadow: 6px 6px 0 #000000;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease;
+}
+
+.pk-game-card:hover {
+  transform: translateY(-4px);
+}
+
+.pk-card-banner {
+  position: relative;
+  height: 132px;
+  border: 3px solid #000000;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pk-card-banner img {
+  max-width: 78%;
+  max-height: 76px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 18px;
+  image-rendering: pixelated;
+}
+
+.pk-card-tag {
+  position: absolute;
+  bottom: 8px;
+  background: rgba(15, 17, 23, 0.92);
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.48rem;
+  padding: 5px 8px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.pk-card-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: #ffffff;
+  line-height: 1.45;
+  margin: 0 0 10px 0;
+}
+
+.pk-card-desc {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.52rem;
+  color: #b8c2cc;
+  line-height: 1.65;
+  margin: 0 0 16px 0;
+  flex-grow: 1;
+}
+
+.pk-play-btn {
+  width: 100%;
+  background: #2ecc71;
+  color: #000000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  padding: 12px 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+
+.pk-play-btn:hover {
+  background: #27ae60;
+  transform: translate(-1px, -1px);
+}
+
+.pk-play-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000000;
+}

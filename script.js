@@ -37,9 +37,9 @@ function stopEmulatorCompletely() {
     }
   }
 
-// Pausa qualquer tag <audio> residual do emulador (ignorando a música de fundo)
+  // Pausa qualquer tag <audio> residual do emulador (ignorando a música do cabeçalho)
   document.querySelectorAll("audio").forEach((audioEl) => {
-    if (audioEl.id === "bgm-audio") return;
+    if (audioEl.id === "bg-music") return;
     audioEl.pause();
     audioEl.src = "";
   });
@@ -137,12 +137,12 @@ const pokemonGames = [
     sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iii/emerald/52.png",
     desc: "Jogue como um membro da Equipe Rocket em uma nova região."
   },
- {
+  {
     title: "Pokémon Gaia",
     version: "ROM HACK • ORBTUS",
     rom: "roms/gaia.gba",
     color: "linear-gradient(135deg, #d38312, #a83279)",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/486.png", // Regigigas
+    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/486.png",
     desc: "Região de Orbtus com Mega Evolução, golpes modernos e história própria."
   },
   {
@@ -150,7 +150,7 @@ const pokemonGames = [
     version: "ROM HACK • ZHURY",
     rom: "roms/mega-light-platinum.gba",
     color: "linear-gradient(135deg, #3a7bd5, #00d2ff)",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png", // Arceus
+    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/493.png",
     desc: "Duas regiões completas, ginásios extras e Mega Evoluções."
   },
   {
@@ -166,7 +166,7 @@ const pokemonGames = [
     version: "ROM HACK • SYLON",
     rom: "roms/resolute.gba",
     color: "linear-gradient(135deg, #1d976c, #93f9b9)",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png", // Mega Lucario
+    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10059.png",
     desc: "Sequência de Victory Fire com 3 regiões e Mega Evolução."
   },
   {
@@ -182,9 +182,9 @@ const pokemonGames = [
     version: "ROM HACK • BORRIUS",
     rom: "roms/unbound.gba",
     color: "linear-gradient(135deg, #4b1248, #f0c27b)",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10086.png", // Hoopa Unbound (use 720.png para a forma normal)
+    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10086.png",
     desc: "Uma das hacks mais completas de GBA, com missões, puzzles e motor próprio."
-  },
+  }
 ];
 
 const gamesGrid = document.getElementById("games-grid");
@@ -219,8 +219,8 @@ function renderLibrary() {
 
 // Inicia o EmulatorJS com a ROM escolhida
 function launchGame(title, romUrl) {
-    isGameRunning = true;
-    bgmAudio.pause(); // Para o MP3 imediatamente
+  // Pausa a música do cabeçalho ao iniciar o jogo
+  document.getElementById("bg-music")?.pause();
   stopEmulatorCompletely();
 
   emulatorScreen.classList.remove("hidden");
@@ -255,8 +255,10 @@ ejectBtn.addEventListener("click", () => {
   const oldScript = document.getElementById("ejs-loader");
   if (oldScript) oldScript.remove();
 
-  isGameRunning = false;
-  tryPlayBgm(); // Volta a tocar o MP3 ao ejetar (se não estiver mutado)
+  // Volta a tocar a música do cabeçalho se não estiver mutada
+  if (sessionStorage.getItem("pokekeke_music_muted") !== "true") {
+    document.getElementById("bg-music")?.play().catch(() => {});
+  }
 });
 
 // Permitir jogar ROMs locais do computador do usuário
@@ -269,47 +271,3 @@ localRomInput.addEventListener("change", (event) => {
 });
 
 renderLibrary();
-
-// --- CONTROLE DA MÚSICA DE FUNDO (MP3) ---
-const bgmAudio = document.getElementById("bgm-audio");
-const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
-const bgmVolume = document.getElementById("bgm-volume");
-
-let isBgmMutedByUser = false;
-let isGameRunning = false;
-
-bgmAudio.volume = parseFloat(bgmVolume.value);
-
-function tryPlayBgm() {
-  if (!isBgmMutedByUser && !isGameRunning && bgmAudio.paused) {
-    bgmAudio.play().catch(() => {});
-  }
-}
-
-document.addEventListener("click", tryPlayBgm, { once: true });
-
-bgmToggleBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  isBgmMutedByUser = !isBgmMutedByUser;
-
-  if (isBgmMutedByUser) {
-    bgmAudio.pause();
-    bgmToggleBtn.textContent = "🔇 MÚSICA: OFF";
-    bgmToggleBtn.classList.add("muted");
-  } else {
-    bgmToggleBtn.textContent = "🔊 MÚSICA: ON";
-    bgmToggleBtn.classList.remove("muted");
-    if (!isGameRunning) bgmAudio.play().catch(() => {});
-  }
-});
-
-bgmVolume.addEventListener("input", () => {
-  bgmAudio.volume = parseFloat(bgmVolume.value);
-  if (bgmAudio.volume === 0) {
-    bgmToggleBtn.textContent = "🔇 MÚSICA: OFF";
-    bgmToggleBtn.classList.add("muted");
-  } else if (!isBgmMutedByUser) {
-    bgmToggleBtn.textContent = "🔊 MÚSICA: ON";
-    bgmToggleBtn.classList.remove("muted");
-  }
-});
