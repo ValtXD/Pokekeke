@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokekeke • Nintendo 64</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="nds.css">
+  <link rel="stylesheet" href="consoles-theme.css">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body class="theme-franquias">
+  <script src="seguranca.js"></script>
+
+  <div class="ds-shell">
+    <header class="ds-header">
+      <div class="ds-indicators">
+        <div class="mic-holes">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="power-leds">
+          <span class="led power-green" title="Power"></span>
+          <span class="led wifi-orange" title="64-Bit Console"></span>
+        </div>
+      </div>
+
+      <div class="title-box">
+        <h1>NINTENDO 64 <span class="ds-logo">N64</span></h1>
+        <span class="subtitle">PLATAFORMA • CONSOLE 64-BIT (1P A 4P)</span>
+      </div>
+    </header>
+
+    <!-- Tela Embutida do Emulador -->
+    <section id="emulator-screen" class="ds-screen-bezel hidden">
+      <div class="bezel-top">
+        <span id="active-game-name">CARREGANDO CARTUCHO 64...</span>
+        <button id="eject-btn" class="pixel-btn btn-red">EJETAR [X]</button>
+      </div>
+      <div class="screen-box">
+        <div id="game"></div>
+      </div>
+      <div class="bezel-bottom">
+        <span id="controls-hint">
+          CONTROLE USB/BT SUPORTADO | TECLADO: Setas (Analógico) + Z (A) + X (B) + A (Gatilho Z) + I/J/K/L (Botões C) + Enter (Start)
+        </span>
+      </div>
+    </section>
+
+    <!-- Slots do Nintendo 64 -->
+    <div id="slots-container"></div>
+
+    <footer class="ds-footer">
+      <span class="dev-badge">WIP • EM DESENVOLVIMENTO</span>
+      <p>Feito como hobby por <strong>Francisco Chicolas</strong></p>
+    </footer>
+  </div>
+
+  <script src="n64.js"></script>
+  <script src="navegacao-ds.js"></script>
+</body>
+</html>

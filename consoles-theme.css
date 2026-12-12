@@ -151,3 +151,21 @@ body.theme-franquias .ds-slot-bay {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
   image-rendering: auto;
 }
+
+/* Ajuste de enquadramento para consoles Widescreen (PSP) e tela única */
+.ds-screen-bezel.single-screen .screen-box {
+  width: 100%;
+  height: auto !important;
+  min-height: 360px;
+  aspect-ratio: 16 / 9;
+  max-height: 75vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-screen-bezel.single-screen #game {
+  width: 100% !important;
+  height: 100% !important;
+}

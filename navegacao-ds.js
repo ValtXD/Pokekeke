@@ -2,13 +2,22 @@
   const routes = [
     { label: "POKÉMON GBA", file: "index.html" },
     { label: "POKÉMON NDS", file: "nds.html" },
-    { label: "PLATAFORMA", file: "plataforma.html" },
+    {
+      label: "PLATAFORMA ▼",
+      dropdown: [
+        { label: "CLÁSSICOS / OUTROS", file: "plataforma.html" },
+        { label: "NINTENDO 64", file: "n64.html" },
+        { label: "PLAYSTATION PORTABLE", file: "psp.html" }
+      ]
+    },
     {
       label: "FRANQUIAS ▼",
       dropdown: [
         { label: "FINAL FANTASY", file: "franquias.html" },
         { label: "METAL SLUG", file: "metal-slug.html" },
-        { label: "THE KING OF FIGHTERS", file: "kof.html" }
+        { label: "THE KING OF FIGHTERS", file: "kof.html" },
+        { label: "YU-GI-OH! TAG FORCE", file: "tag-force.html" },
+        { label: "STREET FIGHTER (ARCADE)", file: "street-fighter.html" }
       ]
     }
   ];
@@ -67,8 +76,27 @@
 
   document.body.insertBefore(header, document.body.firstChild);
 
+  // Abre/fecha qualquer dropdown com clique (útil no celular) e fecha os demais
+  const allDropdowns = document.querySelectorAll(".pk-dropdown");
+  allDropdowns.forEach((dropdown) => {
+    const btn = dropdown.querySelector(".pk-tab");
+    if (!btn) return;
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      allDropdowns.forEach((other) => {
+        if (other !== dropdown) other.classList.remove("open");
+      });
+      dropdown.classList.toggle("open");
+    });
+  });
+
+  document.addEventListener("click", () => {
+    allDropdowns.forEach((d) => d.classList.remove("open"));
+  });
+
   // Abre/fecha o dropdown com clique (útil no celular)
-  const dropdownWrapper = document.querySelector(".pk-dropdown");
+  /*const dropdownWrapper = document.querySelector(".pk-dropdown");
   const franchisesBtn = document.getElementById("pk-franchises-btn");
   if (dropdownWrapper && franchisesBtn) {
     franchisesBtn.addEventListener("click", (e) => {
@@ -76,7 +104,7 @@
       dropdownWrapper.classList.toggle("open");
     });
     document.addEventListener("click", () => dropdownWrapper.classList.remove("open"));
-  }
+  }*/
 
   // --- MODAL DE FEEDBACK (FORMSUBMIT) ---
   const modal = document.createElement("div");
