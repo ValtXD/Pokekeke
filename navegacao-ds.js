@@ -7,7 +7,8 @@
       dropdown: [
         { label: "CLÁSSICOS / OUTROS", file: "plataforma.html" },
         { label: "NINTENDO 64", file: "n64.html" },
-        { label: "PLAYSTATION PORTABLE", file: "psp.html" }
+        { label: "PLAYSTATION PORTABLE", file: "psp.html" },
+        { label: "ARCADE (MAME)", file: "mame.html" }
       ]
     },
     {
@@ -17,7 +18,7 @@
         { label: "METAL SLUG", file: "metal-slug.html" },
         { label: "THE KING OF FIGHTERS", file: "kof.html" },
         { label: "YU-GI-OH! TAG FORCE", file: "tag-force.html" },
-        { label: "STREET FIGHTER (ARCADE)", file: "street-fighter.html" }
+        { label: "STREET FIGHTER (ARCADE)", file: "street-fighter.html" },
       ]
     }
   ];

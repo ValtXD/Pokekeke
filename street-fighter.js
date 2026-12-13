@@ -135,7 +135,7 @@ const sfSlots = [
         title: "Street Fighter III: New Generation",
         region: "CPS-3 • 1997",
         core: "fbneo",
-        rom: "roms-sf/sfiiin.zip",
+        rom: "roms-sf/sfiiina.zip",
         color: "linear-gradient(135deg, #0f2027, #2c5364)",
         sprite: "capas-sf/sfiii.png",
         desc: "Animações ultrafluidas em CPS-3, sistema de Parry e uma nova geração de lutadores."
@@ -153,7 +153,7 @@ const sfSlots = [
         title: "Street Fighter III 3rd Strike: Fight for the Future",
         region: "CPS-3 • 1999",
         core: "fbneo",
-        rom: "roms-sf/sfiii3ur1.zip",
+        rom: "roms-sf/sfiii3nr1.zip",
         color: "linear-gradient(135deg, #8e0e00, #1f1c18)",
         sprite: "capas-sf/sfiii3.png",
         desc: "O auge técnico da série 2D com Chun-Li, Makoto, Remy, Q e trilha sonora hip-hop."
